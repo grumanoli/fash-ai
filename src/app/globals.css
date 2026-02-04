@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #FFFEF5;
+  --charcoal: #1A1A1A;
+  --gold: #C9A227;
+  --warmgray: #2A2A2A;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--charcoal);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial button - luxury feel */
+.btn-editorial {
+  @apply relative overflow-hidden px-10 py-4 font-body text-base font-medium tracking-wide;
+  background: linear-gradient(135deg, var(--gold) 0%, #D4AF37 50%, var(--gold) 100%);
+  color: var(--charcoal);
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-editorial:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(201, 162, 39, 0.3);
+}
+
+.btn-editorial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-editorial:hover::before {
+  left: 100%;
+}
+
+/* Selection card with editorial feel */
+.card-editorial {
+  @apply relative p-6 cursor-pointer transition-all duration-300;
+  background: rgba(42, 42, 42, 0.6);
+  border: 1px solid rgba(255, 254, 245, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.card-editorial:hover {
+  border-color: var(--gold);
+  background: rgba(42, 42, 42, 0.8);
+}
+
+.card-editorial.selected {
+  border-color: var(--gold);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Elegant divider */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Stagger animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+.stagger-8 { animation-delay: 0.8s; }
